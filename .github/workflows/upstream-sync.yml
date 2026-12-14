@@ -14,11 +14,11 @@ permissions:
 
 jobs:
   sync:
-    uses: Provenance-Emu/.github/.github/workflows/sync-fork.yml@f0590c2c5861a95280747f53ce0b0dbc5d78f1a6
+    uses: Provenance-Emu/.github/.github/workflows/sync-fork.yml@75aaed3990e86a2a41a0b08b965bdddbb7a2a066
     permissions:
       contents: write
     with:
-      tooling-ref: f0590c2c5861a95280747f53ce0b0dbc5d78f1a6
+      tooling-ref: 75aaed3990e86a2a41a0b08b965bdddbb7a2a066
       upstream: snes9xgit/snes9x
       mode: branch
       upstream-branch: master
