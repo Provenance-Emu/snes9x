@@ -1,0 +1,24 @@
+name: Upstream sync
+
+# Daily: merges snes9xgit/snes9x master into Provenance/master, keeping the
+# Provenance patches, and tags the result pv-<describe>. Core-SNES9x picks the
+# new tip up an hour later and releases it. A conflict fails this run and
+# pushes nothing; merge by hand and the next run carries on.
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    uses: Provenance-Emu/.github/.github/workflows/sync-fork.yml@f0590c2c5861a95280747f53ce0b0dbc5d78f1a6
+    permissions:
+      contents: write
+    with:
+      tooling-ref: f0590c2c5861a95280747f53ce0b0dbc5d78f1a6
+      upstream: snes9xgit/snes9x
+      mode: branch
+      upstream-branch: master
